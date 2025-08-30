@@ -1,0 +1,169 @@
+/*
+  This file has been corrected.
+  We removed the 'body' selector and the 'background' properties
+  from the main section elements to let the global theme show through.
+*/
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* --- DELETED 'body' SELECTOR ---
+  The global 'dark-theme' class now handles the main background.
+*/
+
+.floating-shapes {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.shape {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.15;
+    animation: float 20s infinite ease-in-out;
+}
+
+/* ... (styles for .shape-1, .shape-2, .shape-3, and @keyframes float remain the same) ... */
+.shape-1 { width: 300px; height: 300px; background: #dbb17b; top: 10%; left: -5%; animation-delay: -5s; }
+.shape-2 { width: 200px; height: 200px; background: #555; top: 60%; right: -3%; animation-delay: -10s; }
+.shape-3 { width: 150px; height: 150px; background: #dbb17b; bottom: 20%; left: 5%; animation-delay: -15s; }
+@keyframes float { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-20px) rotate(180deg); } }
+
+
+.hero {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* ... (styles for .hero-content, .badge, .hero h1, etc. remain the same) ... */
+.hero-content { z-index: 10; }
+.badge { background: linear-gradient(135deg, #dbb17b 0%, #c9a269 100%); color: #333; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem; font-weight: bold; display: inline-block; margin-bottom: 1.5rem; animation: slideInLeft 1s ease-out; }
+.hero h1 { font-size: 3.5rem; font-weight: 900; line-height: 1.1; margin-bottom: 1rem; background: linear-gradient(135deg, #fff 0%, #e0e0e0 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; animation: slideInLeft 1s ease-out 0.2s both; }
+.hero h1 .highlight { background: linear-gradient(135deg, #dbb17b 0%, #c9a269 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.hero p { font-size: 1.2rem; color: #ccc; margin-bottom: 2rem; line-height: 1.6; animation: slideInLeft 1s ease-out 0.4s both; }
+.cta-button { background: linear-gradient(135deg, #dbb17b 0%, #c9a269 100%); color: #333; padding: 1rem 2rem; border: none; border-radius: 30px; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: all 0.3s ease; text-decoration: none; display: inline-block; box-shadow: 0 8px 25px rgba(219, 177, 123, 0.3); animation: slideInLeft 1s ease-out 0.6s both; }
+.cta-button:hover { transform: translateY(-3px); box-shadow: 0 12px 35px rgba(219, 177, 123, 0.4); }
+.hero-image { position: relative; display: flex; justify-content: center; align-items: center; animation: slideInRight 1s ease-out 0.8s both; }
+.phone-mockup { width: 300px; height: 600px; background: linear-gradient(135deg, #222 0%, #111 100%); border-radius: 40px; padding: 20px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5); position: relative; transform: rotate(-5deg); animation: phoneFloat 6s ease-in-out infinite; border: 2px solid #444; }
+@keyframes phoneFloat { 0%, 100% { transform: rotate(-5deg) translateY(0px); } 50% { transform: rotate(-5deg) translateY(-10px); } }
+.phone-screen { width: 100%; height: 100%; background: white; border-radius: 30px; padding: 30px 20px; position: relative; overflow: hidden; }
+.app-interface { width: 100%; height: 100%; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); border-radius: 20px; position: relative; }
+.app-header { background: linear-gradient(135deg, #dbb17b 0%, #c9a269 100%); padding: 15px; border-radius: 20px 20px 0 0; color: #333; font-weight: bold; text-align: center; }
+
+
+.features {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+    text-align: center;
+    /* --- DELETED: background: #333; --- */
+}
+
+/* ... (styles for .features h2, .features > p, etc. remain the same) ... */
+.features h2 { font-size: 2.5rem; font-weight: bold; color: #fff; margin-bottom: 1rem; animation: fadeInUp 1s ease-out; }
+.features > p { font-size: 1.1rem; color: #ccc; margin-bottom: 3rem; max-width: 600px; margin-left: auto; margin-right: auto; animation: fadeInUp 1s ease-out 0.2s both; }
+.features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 2rem; margin-bottom: 3rem; }
+.feature-card { background: linear-gradient(135deg, #444 0%, #555 100%); padding: 2rem; border-radius: 20px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); position: relative; overflow: hidden; opacity: 0; transform: translateY(50px); animation: cardSlideIn 0.8s ease-out forwards; border: 1px solid #666; }
+.feature-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, rgba(219, 177, 123, 0.1) 0%, rgba(201, 162, 105, 0.1) 100%); opacity: 0; transition: opacity 0.4s ease; }
+.feature-card:hover { transform: translateY(-20px) scale(1.03); box-shadow: 0 30px 60px rgba(219, 177, 123, 0.25), 0 15px 35px rgba(0, 0, 0, 0.3); background: linear-gradient(135deg, #555 0%, #666 100%); }
+.feature-card:hover::before { opacity: 1; }
+.feature-icon { width: 80px; height: 80px; background: linear-gradient(135deg, #dbb17b 0%, #c9a269 100%); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 1.5rem; color: #333; transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); position: relative; overflow: hidden; }
+.feature-card:hover .feature-icon { transform: scale(1.1) rotate(10deg); border-radius: 50%; background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%); color: #333; box-shadow: 0 15px 35px rgba(219, 177, 123, 0.4); }
+.feature-card h3 { font-size: 1.3rem; font-weight: bold; color: #fff; margin-bottom: 1rem; transition: all 0.3s ease; }
+.feature-card:hover h3 { color: #dbb17b; transform: translateY(-5px); }
+.feature-card p { color: #ccc; line-height: 1.6; transition: all 0.3s ease; }
+.feature-card:hover p { color: #e0e0e0; transform: translateY(-3px); }
+
+
+.app-preview {
+    /* --- DELETED: background: #333; --- */
+    padding: 4rem 2rem;
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid #555;
+}
+
+/* ... (styles for .preview-content, .app-preview h2, etc. remain the same) ... */
+.preview-content { max-width: 1200px; margin: 0 auto; text-align: center; position: relative; z-index: 10; }
+.app-preview h2 { font-size: 2.5rem; font-weight: bold; color: #fff; margin-bottom: 1rem; animation: fadeInUp 1s ease-out; }
+.app-preview > div > p { font-size: 1.1rem; color: #ccc; margin-bottom: 3rem; max-width: 600px; margin-left: auto; margin-right: auto; animation: fadeInUp 1s ease-out 0.2s both; }
+.preview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; justify-items: center; }
+.preview-image { width: 100%; max-width: 250px; height: auto; border-radius: 20px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4); border: 1px solid #666; animation: fadeInUp 1s ease-out 0.4s both; transition: transform 0.3s ease; }
+.preview-image:hover { transform: scale(1.05); }
+
+
+.working-section {
+    /* --- DELETED: background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%); --- */
+    padding: 4rem 2rem;
+    border-top: 1px solid #555;
+}
+
+/* ... (The rest of the file remains exactly the same) ... */
+.working-content { max-width: 1000px; margin: 0 auto; text-align: center; }
+.working-content h2 { font-size: 2.5rem; font-weight: bold; color: #fff; margin-bottom: 3rem; animation: fadeInUp 1s ease-out; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; margin-bottom: 3rem; }
+.step { background: linear-gradient(135deg, #444 0%, #555 100%); padding: 2.5rem 2rem; border-radius: 25px; position: relative; transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); overflow: hidden; opacity: 0; transform: rotateX(45deg) translateY(100px); animation: stepFlipIn 1s ease-out forwards; border: 1px solid #666; }
+.step::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(219, 177, 123, 0.3), transparent); transition: left 0.8s ease; z-index: 1; }
+.step::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at center, rgba(219, 177, 123, 0.15) 0%, transparent 60%); opacity: 0; transition: opacity 0.5s ease; z-index: 2; }
+.step:hover { transform: rotateX(0deg) translateY(-25px) scale(1.08); background: linear-gradient(135deg, #555 0%, #666 100%); }
+.step:hover::after { opacity: 1; }
+.step-number { position: absolute; top: 5px; left: 50%; transform: translateX(-50%); width: 60px; height: 60px; background: linear-gradient(135deg, #dbb17b 0%, #c9a269 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #333; font-size: 1.5rem; transition: all 0.7s cubic-bezier(0.68, -0.55, 0.265, 1.55); border: 5px solid #333; z-index: 10; box-shadow: 0 10px 30px rgba(219, 177, 123, 0.4); }
+.step:hover .step-number { transform: translateX(-50%) scale(1.3) rotate(720deg); background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%); color: #333; box-shadow: 0 15px 40px rgba(255, 255, 255, 0.3); margin-top: 5px; }
+.step h3 { color: #fff; font-weight: bold; margin: 2rem 0 1rem; transition: all 0.4s ease; z-index: 10; position: relative; margin-top: 2.8rem; font-size: 1.4rem; }
+.step:hover h3 { color: #dbb17b; transform: translateY(-8px) scale(1.05); }
+.step p { color: #ccc; line-height: 1.6; transition: all 0.4s ease; z-index: 10; position: relative; }
+.step:hover p { color: #e0e0e0; transform: translateY(-5px); }
+.download-section { background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%); padding: 4rem 2rem; text-align: center; color: white; position: relative; overflow: hidden; border-top: 1px solid #555; }
+.download-section::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(219, 177, 123, 0.15) 0%, transparent 70%); animation: rotate 20s linear infinite; }
+@keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.download-content { max-width: 800px; margin: 0 auto; position: relative; z-index: 10; }
+.download-section h2 { font-size: 2.5rem; font-weight: bold; margin-bottom: 1rem; color: #dbb17b; }
+.download-section p { font-size: 1.1rem; margin-bottom: 3rem; opacity: 0.9; color: #ccc; }
+.download-buttons { display: flex; gap: 1.5rem; justify-content: center; align-items: center; flex-wrap: wrap; margin-bottom: 2rem; }
+.store-button { background: linear-gradient(135deg, #444 0%, #222 100%); color: white; padding: 1rem 2rem; border-radius: 15px; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; transition: all 0.3s ease; min-width: 180px; justify-content: center; flex: 1; max-width: 200px; border: 1px solid #666; cursor: pointer; }
+.store-button.ios { background: linear-gradient(135deg, #dbb17b 0%, #c9a269 100%); color: #333; position: relative; overflow: hidden; }
+.store-button.ios::after { content: 'Coming Soon'; position: absolute; top: -5px; right: -10px; background: #333; color: white; padding: 2px 8px; border-radius: 10px; font-size: 0.7rem; font-weight: bold; }
+.store-button:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(219, 177, 123, 0.3); }
+.store-button.android:hover { background: linear-gradient(135deg, #555 0%, #333 100%); }
+.modal { display: block; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto; background-color: rgba(0,0,0,0.8); backdrop-filter: blur(10px); animation: fadeIn 0.3s ease; }
+.modal-content { background: linear-gradient(135deg, #333 0%, #222 100%); margin: 5% auto; padding: 3rem; border: 2px solid #dbb17b; border-radius: 20px; width: 90%; max-width: 500px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.5); position: relative; animation: slideInDown 0.4s ease; }
+.close { color: #aaa; position: absolute; top: 15px; right: 25px; font-size: 28px; font-weight: bold; cursor: pointer; transition: color 0.3s ease; }
+.close:hover,
+.close:focus { color: #dbb17b; }
+.qr-container { background: white; padding: 2rem; border-radius: 15px; margin: 2rem auto; display: inline-block; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+.qr-placeholder { width: 200px; height: 200px; background: linear-gradient(45deg, #f0f0f0 25%, #e0e0e0 25%, #e0e0e0 50%, #f0f0f0 50%, #f0f0f0 75%, #e0e0e0 75%); background-size: 20px 20px; display: flex; align-items: center; justify-content: center; color: #333; font-weight: bold; border: 3px solid #dbb17b; border-radius: 10px; }
+.modal h3 { color: #dbb17b; margin-bottom: 1rem; font-size: 1.5rem; }
+.modal p { color: #ccc; margin-bottom: 1rem; line-height: 1.6; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideInDown { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes slideInLeft { from { opacity: 0; transform: translateX(-50px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes slideInRight { from { opacity: 0; transform: translateX(50px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes cardSlideIn { from { opacity: 0; transform: translateY(50px) scale(0.9); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes stepFlipIn { from { opacity: 0; transform: rotateX(45deg) translateY(100px); } to { opacity: 1; transform: rotateX(0deg) translateY(0); } }
+@keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.1); opacity: 0.8; } }
+.feature-card:nth-child(1) { animation-delay: 0.1s; }
+.feature-card:nth-child(2) { animation-delay: 0.2s; }
+.feature-card:nth-child(3) { animation-delay: 0.3s; }
+.feature-card:nth-child(4) { animation-delay: 0.4s; }
+.feature-card:nth-child(5) { animation-delay: 0.5s; }
+.feature-card:nth-child(6) { animation-delay: 0.6s; }
+.step:nth-child(1) { animation-delay: 0.3s; }
+.step:nth-child(2) { animation-delay: 0.5s; }
+.step:nth-child(3) { animation-delay: 0.7s; }
+@media (max-width: 768px) { .hero { grid-template-columns: 1fr; text-align: center; padding: 2rem 1rem; min-height: auto; } .hero h1 { font-size: 2.5rem; } .phone-mockup { width: 250px; height: 500px; } .download-buttons { flex-direction: column; align-items: center; gap: 1rem; } .store-button { max-width: 250px; } .features-grid { grid-template-columns: 1fr; } .steps { grid-template-columns: 1fr; } .preview-grid { grid-template-columns: 1fr; gap: 1.5rem; } .app-preview { padding: 3rem 1rem; } .features { padding: 3rem 1rem; } .working-section { padding: 3rem 1rem; } .download-section { padding: 3rem 1rem; } .modal-content { margin: 10% auto; padding: 2rem; width: 95%; } .qr-placeholder { width: 150px; height: 150px; } }

@@ -1,0 +1,24 @@
+.app-container {
+  position: relative;
+  overflow-x: hidden;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.content-wrapper {
+  flex: 1 0 auto;
+  width: 100%;
+  position: relative;
+}
+
+.with-top-padding {
+  padding-top: 80px;
+}
+
+@media (max-width: 768px) {
+  .with-top-padding {
+    padding-top: 60px;
+  }
+}

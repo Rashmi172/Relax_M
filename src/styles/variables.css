@@ -1,0 +1,50 @@
+/* src/styles/variables.css (DEFINITIVE) */
+
+:root {
+  /* 
+  ================================================
+  COLOR PALETTE
+  ================================================
+  */
+  
+  /* --- Brand Colors --- */
+  --primary-gold: #b18f64;       /* The main gold from the light theme */
+  --primary-gold-dark: #9d7e4e;  /* A darker shade for hovers */
+  --accent-gold: #dbb17b;        /* The brighter gold from the dark theme pages */
+
+  /* --- Text Colors --- */
+  --text-dark: #1a1a1a;          /* Main dark text color */
+  --text-light: #ffffff;          /* Pure white for headings on dark backgrounds */
+  --text-light-alt: #e0e0e0;    /* Off-white for body text on dark backgrounds */
+  --text-muted: #888888;         /* Gray for subtitles and less important text */
+
+  /* --- Background Colors --- */
+  --bg-dark: #121212;             /* Primary dark background (for About page, etc.) */
+  --bg-dark-secondary: #1a1a1a;   /* Slightly lighter dark for sections */
+  --bg-light: #ffffff;            /* Primary light background (for Home page, etc.) */
+  --bg-off-white: #f8f9fa;        /* Off-white for sections on light pages */
+
+
+  /* 
+  ================================================
+  TYPOGRAPHY
+  ================================================
+  */
+
+  /* --- Font Families --- */
+  --font-primary: "Segoe UI", sans-serif;          /* Main body font */
+  --font-body: "Poppins", sans-serif;               /* Alternative body font for dark pages */
+  --font-heading: "Lobster Two", cursive;         /* For some section headings */
+  --font-display: "Playfair Display", serif;      /* For elegant, high-impact headings (e.g., Navbar) */
+  --font-script: "Corinthia", cursive;            /* The large, cursive "About Us" font */
+
+
+  /* 
+  ================================================
+  LAYOUT & SIZING
+  ================================================
+  */
+  
+  --header-height: 80px;      /* The default height of the navbar */
+  --border-radius: 12px;      /* A consistent border radius for cards and elements */
+}

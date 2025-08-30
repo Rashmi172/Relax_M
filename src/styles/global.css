@@ -1,0 +1,81 @@
+/* src/styles/global.css (DEFINITIVE FINAL VERSION) */
+
+/*
+================================================
+1. LIBRARY & FONT IMPORTS
+================================================
+This is the foundation. The order is important.
+*/
+
+/* --- Third-Party CSS Libraries --- */
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import '@fortawesome/fontawesome-free/css/all.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+/* --- Your Custom Design System --- */
+@import url('./variables.css');
+
+/* --- Google Fonts --- */
+@import url('https://fonts.googleapis.com/css2?family=Corinthia:wght@700&family=Lobster+Two:wght@400;700&family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&family=Segoe+UI:wght@400;600;700&display=swap');
+
+
+/*
+================================================
+2. GLOBAL STYLES, THEMES, & LAYOUT
+================================================
+These rules define the base look and feel of your entire app.
+*/
+
+/* --- A modern CSS Reset --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* --- Global Body Defaults & Overflow Fix --- */
+body {
+  font-family: var(--font-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* This is a robust fix for preventing accidental horizontal scrollbars */
+  overflow-x: hidden;
+}
+
+/* --- THEME DEFINITIONS --- */
+/* These classes are applied to the .app-wrapper div in App.jsx */
+.light-theme {
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+}
+
+.dark-theme {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+}
+
+/* A helper for sections on dark-themed pages */
+.dark-theme .section {
+  color: var(--text-light);
+}
+
+/* --- Sticky Footer & App Wrapper Layout --- */
+/* This makes the root and our main app wrapper take up the full screen height */
+#root, .app-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* This makes the main content area grow to fill any empty space,
+   pushing the footer to the bottom. */
+main {
+  flex-grow: 1;
+}
+
+/* --- Fixed Header Padding Solution --- */
+/* This class is dynamically added by App.jsx to pages that DON'T have a hero banner,
+   preventing their content from being hidden by the fixed header. */
+main.with-top-padding {
+  padding-top: var(--header-height, 80px); /* Uses variable from variables.css, with a fallback */
+}
